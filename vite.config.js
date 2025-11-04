@@ -10,4 +10,9 @@ export default defineConfig({
       },
     }),
   ],
+  // >> To change server config
+  // server:{
+  //   port: 3000,
+  //   open: true,
+  // }
 })
