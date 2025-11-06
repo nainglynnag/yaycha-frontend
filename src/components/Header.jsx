@@ -1,34 +1,51 @@
-import React from 'react';
-import { useApp } from '../ThemedApp';
+import React from "react";
+import { useApp } from "../ThemedApp";
 
 // MUI Components
-import { AppBar, Box, IconButton, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, IconButton, Toolbar, Typography } from "@mui/material";
 
 // MUI Icons
-import { Menu as MenuIcon, Add as AddIcon, LightMode as LightModeIcon } from '@mui/icons-material';
+import {
+  Menu as MenuIcon,
+  Add as AddIcon,
+  LightMode as LightModeIcon,
+  DarkMode as DarkModeIcon,
+} from "@mui/icons-material";
 
 export default function Header() {
-  
-  const { showForm, setShowForm } = useApp();
-  
+  const { showForm, setShowForm, mode, setMode } = useApp();
+
   return (
-  
-    <AppBar position='static'>
+    <AppBar position="static">
       <Toolbar>
-        <IconButton color='inherit' edge='start'>
+        <IconButton color="inherit" edge="start">
           <MenuIcon />
         </IconButton>
-        
-        <Typography sx={{flexGrow: 1, ml:2}} >Yaycha</Typography>
-        
+
+        <Typography sx={{ flexGrow: 1, ml: 2 }}>Yaycha</Typography>
+
         <Box>
-          <IconButton color='inherit' onClick={()=>setShowForm(!showForm)}>
+          <IconButton color="inherit" onClick={() => setShowForm(!showForm)}>
             <AddIcon />
           </IconButton>
-          
-          <IconButton color='inherit' edge='end' >
-            <LightModeIcon />
-          </IconButton>
+
+          {mode === "dark" ? (
+            <IconButton
+              color="inherit"
+              edge="end"
+              onClick={() => setMode("light")}
+            >
+              <LightModeIcon />
+            </IconButton>
+          ) : (
+            <IconButton
+              color="inherit"
+              edge="end"
+              onClick={() => setMode("dark")}
+            >
+              <DarkModeIcon />
+            </IconButton>
+          )}
         </Box>
       </Toolbar>
     </AppBar>
