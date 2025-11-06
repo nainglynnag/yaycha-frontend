@@ -13,12 +13,12 @@ import {
 } from "@mui/icons-material";
 
 export default function Header() {
-  const { showForm, setShowForm, mode, setMode } = useApp();
+  const { showDrawer, setShowDrawer, showForm, setShowForm, mode, setMode } = useApp();
 
   return (
     <AppBar position="static">
       <Toolbar>
-        <IconButton color="inherit" edge="start">
+        <IconButton onClick={() => setShowDrawer(!showDrawer)} color="inherit" edge="start">
           <MenuIcon />
         </IconButton>
 

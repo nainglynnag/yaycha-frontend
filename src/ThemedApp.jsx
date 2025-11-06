@@ -1,8 +1,9 @@
 import {useState, createContext, useContext, useMemo} from 'react';
 import App from './App';
+import AppDrawer from './components/AppDrawer';
 
 // MUI
-import {CssBaseline, ThemeProvider, createTheme,} from '@mui/material'
+import {CssBaseline, Snackbar, ThemeProvider, createTheme,} from '@mui/material'
 import { deepPurple, grey } from '@mui/material/colors';
 
 // const theme = createTheme({
@@ -20,7 +21,12 @@ export function useApp () {
 export default function ThemedApp() {
   const [mode, setMode] = useState("dark");
   
+  const [showDrawer, setShowDrawer] = useState(false);
+  const [globalMsg, setGlobalMsg] = useState(null);
+  const [auth, setAuth] = useState(null);
+  
   const [showForm, setShowForm] = useState(false);
+  
   
   const theme = useMemo(() => {
     return createTheme({
@@ -37,8 +43,12 @@ export default function ThemedApp() {
   
   return (
     <ThemeProvider theme={theme}>
-      <AppContext.Provider value={{showForm, setShowForm, mode, setMode, }}>
+      <AppContext.Provider value={{showForm, setShowForm, mode, setMode, auth, setAuth, showDrawer, setShowDrawer, globalMsg, setGlobalMsg}}>
         <App />
+        <AppDrawer />
+        
+        <Snackbar anchorOrigin={{horizontal:"center", vertical:"bottom"}} open={Boolean(globalMsg)} autoHideDuration={5000} onClose={() => setGlobalMsg(null)} message={globalMsg} />
+        
         <CssBaseline />
       </AppContext.Provider>
     </ThemeProvider>
