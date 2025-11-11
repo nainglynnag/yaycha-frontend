@@ -6,6 +6,8 @@ import {useState, createContext, useContext, useMemo} from 'react';
 import {CssBaseline, Snackbar, ThemeProvider, createTheme,} from '@mui/material'
 import { deepPurple, grey } from '@mui/material/colors';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
+
 import Template from './Template';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -57,7 +59,9 @@ const router = createBrowserRouter([
       },
     ]
   }
-])
+]);
+
+export const queryClient = new QueryClient();
 
 export default function ThemedApp() {
   const [mode, setMode] = useState("dark");
@@ -86,7 +90,9 @@ export default function ThemedApp() {
     <ThemeProvider theme={theme}>
       <AppContext.Provider value={{showForm, setShowForm, mode, setMode, auth, setAuth, showDrawer, setShowDrawer, globalMsg, setGlobalMsg}}>
         
-        <RouterProvider router={router} />
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
         
         <CssBaseline />
       </AppContext.Provider>

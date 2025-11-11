@@ -2,9 +2,13 @@ import { useState, useEffect } from "react";
 import Form from "../components/Form";
 
 import { useApp } from "../ThemedApp";
+import { useQuery } from "@tanstack/react-query";
 
 import { Alert, Box } from "@mui/material";
 import Item from "../components/Item";
+
+
+const api = import.meta.env.VITE_API;
 
 export default function Home() {
   const { showForm, setGlobalMsg } = useApp();
@@ -18,62 +22,70 @@ export default function Home() {
 
   // const [showForm, setShowForm] = useState(false);
 
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  // const [data, setData] = useState([]);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(false);
 
-  useEffect(() => {
-    const api = import.meta.env.VITE_API;
+  // Using Fetch+useEffect method
+  
+  // useEffect(() => {
+  //   const api = import.meta.env.VITE_API;
 
-    // Method 1
-    // fetch(`{api}/content/posts`)
-    //   .then(async res => { setData(await res.json()) });
+  //   // Method 1
+  //   // fetch(`{api}/content/posts`)
+  //   //   .then(async res => { setData(await res.json()) });
 
-    // Method 2
-    async function fetchPosts() {
-      const res = await fetch(`${api}/content/posts`);
-      // const json = await res.json();
+  //   // Method 2
+  //   async function fetchPosts() {
+  //     const res = await fetch(`${api}/content/posts`);
+  //     // const json = await res.json();
 
-      // console.log("posts data: ", json);
-      // setData(json);
+  //     // console.log("posts data: ", json);
+  //     // setData(json);
       
-      try {
-        if (res.ok) {
-          const json = await res.json();
-          setData(json);
-          setLoading(false);
-        } else {
-          setError(true);
-        }
-      } catch (error) {
-        setError(true);
-      }
-    }
+  //     try {
+  //       if (res.ok) {
+  //         const json = await res.json();
+  //         setData(json);
+  //         setLoading(false);
+  //       } else {
+  //         setError(true);
+  //       }
+  //     } catch (error) {
+  //       setError(true);
+  //     }
+  //   }
 
-    fetchPosts();
-  }, []);
+  //   fetchPosts();
+  // }, []);
 
+  // Using React Query
+  const { isLoading, isError, error, data } = useQuery({queryKey:["posts"], queryFn:async () => {
+    const res = await fetch(`${api}/content/posts`);
+    return res.json();
+  }});
+  
   const remove = (id) => {
-    setData(data.filter((item) => item.id !== id));
+    // setData(data.filter((item) => item.id !== id));
     setGlobalMsg("An item has been removed");
   };
 
   const add = (content, name) => {
     // const id = data[data.length -1].id + 1;
     const id = data[0].id + 1;
-    setData([...data, { id, content, name }]);
+    // setData([...data, { id, content, name }]);
     setGlobalMsg("An item has been added");
   };
   
-  if(error){
+  if(isError){
     return (
       <Box>
-        <Alert severity="warning">Cannot fetch data</Alert>
+        <Alert severity="warning">{error.message}</Alert>
       </Box>
     )
   }
   
-  if(loading){
+  if(isLoading){
     return (
       <Box sx={{textAlign: "center"}}>
         Loading ...
