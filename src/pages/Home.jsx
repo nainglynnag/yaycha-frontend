@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import Form from "../components/Form";
 
-import { useApp } from "../ThemedApp";
-import { useQuery } from "@tanstack/react-query";
+import { queryClient, useApp } from "../ThemedApp";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { Alert, Box } from "@mui/material";
 import Item from "../components/Item";
@@ -65,10 +65,25 @@ export default function Home() {
     return res.json();
   }});
   
-  const remove = (id) => {
-    // setData(data.filter((item) => item.id !== id));
-    setGlobalMsg("An item has been removed");
-  };
+  // const remove = (id) => {
+  //   // setData(data.filter((item) => item.id !== id));
+  //   setGlobalMsg("An item has been removed");
+  // };
+  
+  // useMutation Method
+  const remove = useMutation({
+    mutationFn: async id => {
+      await fetch(`${api}/content/posts/${id}`, {
+        method: 'DELETE'
+      });
+    }, 
+    onMutate: async id => {
+      await queryClient.cancelQueries({queryKey: ["posts"]});
+      queryClient.setQueryData(["posts"], old => old.filter(item => item.id !== id));
+      
+      setGlobalMsg("A post has been deleted successfully");
+    }
+  });
 
   const add = (content, name) => {
     // const id = data[data.length -1].id + 1;
@@ -98,7 +113,7 @@ export default function Home() {
       {showForm && <Form add={add} />}
 
       {data.map((item) => (
-        <Item key={item.id} item={item} remove={remove} />
+        <Item key={item.id} item={item} remove={remove.mutate} />
       ))}
     </Box>
   );
