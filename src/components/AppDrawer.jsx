@@ -16,7 +16,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function AppDrawer() {
   const navigate = useNavigate();
-  const { showDrawer, setShowDrawer, auth, setAuth } = useApp();
+  const { showDrawer, setShowDrawer, auth, setAuth, setGlobalMsg } = useApp();
   
   return (
     <div>
@@ -46,12 +46,14 @@ export default function AppDrawer() {
               background: deepPurple[500],
             }} />
             
-            <Typography sx={{fontWeight:"bold"}} >Alice</Typography>
+            <Typography sx={{fontWeight:"bold"}} >
+              {auth ? auth.name : "Guest"}
+            </Typography>
           </Box>
           
         </Box>
         
-        <List >
+        <List onClick={()=> setShowDrawer(false)} >
           
           <ListItem >
             <ListItemButton onClick={() => navigate("/")} >
@@ -68,7 +70,7 @@ export default function AppDrawer() {
           {auth && (
             <>
               <ListItem >
-                <ListItemButton onClick={() => navigate("/profile/1")} >
+                <ListItemButton onClick={() => navigate(`/profile/${auth.id}`)} >
                   <ListItemIcon >
                     <ProfileIcon />
                   </ListItemIcon>
@@ -78,7 +80,13 @@ export default function AppDrawer() {
               </ListItem>
               
               <ListItem >
-                <ListItemButton onClick={() => setAuth(null)} >
+                <ListItemButton onClick={() => {
+                  localStorage.removeItem("token");
+                  setAuth(null);
+                  navigate("/");
+                  
+                  setGlobalMsg("Logged out successfully");
+                }} >
                   <ListItemIcon >
                     <LogoutIcon color="error" />
                   </ListItemIcon>
