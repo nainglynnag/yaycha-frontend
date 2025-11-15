@@ -4,7 +4,7 @@ import Item from '../components/Item';
 import { useNavigate, useParams } from 'react-router-dom';
 import { queryClient, useApp } from '../ThemedApp';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { postComment } from '../libs/fetcher';
+import { deleteComment, deletePost, postComment } from '../libs/fetcher';
 import { useRef } from 'react';
 
 const api = import.meta.env.VITE_API;
@@ -26,10 +26,8 @@ export default function Comments() {
   });
   
   const removePost = useMutation({
-    mutationFn: async () => {
-      await fetch(`${api}/content/posts/${id}`, {
-        method: 'DELETE'
-      });
+    mutationFn: async (id) => {
+      await deletePost(id);
       
       navigate("/");
       setGlobalMsg("A post has been deleted");
@@ -37,19 +35,31 @@ export default function Comments() {
   });
   
   const removeComment = useMutation({
-    mutationFn: async id => {
-      await fetch(`${api}/content/comments/${id}`, {
-        method: 'DELETE'
-      });
-    },
+    mutationFn: async id => deleteComment(id),
     onMutate: async id => {
       await queryClient.cancelQueries({ queryKey: ["comments"] });
+      
+      const prevComments = queryClient.getQueryData(["comments"]);
+      
       queryClient.setQueryData(["comments"], old => {
         old.comments = old.comments.filter(comment => comment.id !== id);
         
         return { ...old };
       });
       
+      return {prevComments};
+      
+      // setGlobalMsg("A comment has been deleted");
+    },
+    onError: async error=>{
+      setGlobalMsg(error.message ?? "Error deleting comment");
+    },
+    
+    onSettled: async ()=>{
+      await queryClient.invalidateQueries({ queryKey: ["comments"] });
+    },
+    
+    onSuccess: async ()=>{
       setGlobalMsg("A comment has been deleted");
     }
   });

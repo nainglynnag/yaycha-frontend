@@ -102,3 +102,45 @@ export async function postComment (content, postId) {
   
   throw new Error("Error: Check Network Log");
 }
+
+export async function deletePost (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/posts/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.status === 204){
+    return res.text();
+  }
+  
+  if(!res.ok){
+    throw new Error(`Failed to delete post (${res.status})`);
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function deleteComment (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/comments/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.status === 204){
+    return res.text();
+  }
+  
+  if(!res.ok){
+    throw new Error(`Failed to delete comment (${res.status})`);
+  }
+  
+  throw new Error("Error: Check Network Log");
+}

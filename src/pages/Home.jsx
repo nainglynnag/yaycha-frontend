@@ -6,7 +6,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { Alert, Box } from "@mui/material";
 import Item from "../components/Item";
-import { postPost } from "../libs/fetcher";
+import { deletePost, postPost } from "../libs/fetcher";
 
 
 const api = import.meta.env.VITE_API;
@@ -73,17 +73,32 @@ export default function Home() {
   
   // useMutation Method
   const remove = useMutation({
-    mutationFn: async id => {
-      await fetch(`${api}/content/posts/${id}`, {
-        method: 'DELETE'
-      });
-    }, 
+    mutationFn: async id => deletePost(id),
     onMutate: async id => {
-      await queryClient.cancelQueries({queryKey: ["posts"]});
-      queryClient.setQueryData(["posts"], old => old.filter(item => item.id !== id));
+      await queryClient.cancelQueries({ queryKey: ["posts"] });
       
-      setGlobalMsg("A post has been deleted successfully");
+      const prevPosts = queryClient.getQueryData(["posts"]);
+      
+      queryClient.setQueryData(["posts"], old => {
+        if(!old) return old;
+        return old.filter(item => item.id !== id);
+
+    });
+      
+      return { prevPosts };
     },
+    onError: async error=>{
+      setGlobalMsg(error.message ?? "Error deleting post");
+    },
+    
+    onSettled: async ()=>{
+      queryClient.invalidateQueries({queryKey: ["posts"]});
+    },
+    
+    onSuccess: async ()=>{
+      setGlobalMsg("A post has been deleted successfully");
+    }
+    
   });
 
   // const add = (content, name) => {
