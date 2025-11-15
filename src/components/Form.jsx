@@ -16,8 +16,8 @@ export default function Form({add}) {
       // const name = nameRef.current.value;
       // console.log(`Content: ${content}, Name: ${name}`);
       
-      add(content, "Alice");
-      // add(content, nam▬e);
+      add.mutate(content);
+      // add(content, name);
       e.currentTarget.reset();
     }} 
     

@@ -1,4 +1,4 @@
-import {useState, createContext, useContext, useMemo} from 'react';
+import {useState, createContext, useContext, useMemo, useEffect} from 'react';
 // import App from './App';
 // import AppDrawer from './components/AppDrawer';
 
@@ -15,6 +15,8 @@ import Register from './pages/Register';
 import Comments from './pages/Comments';
 import Profile from './pages/Profile';
 import Likes from './pages/Likes';
+
+import { fetchVerify } from './libs/fetcher';
 
 // const theme = createTheme({
 //   palette: {
@@ -71,6 +73,13 @@ export default function ThemedApp() {
   const [auth, setAuth] = useState(null);
   
   const [showForm, setShowForm] = useState(false);
+  
+  
+  useEffect(() => {
+    fetchVerify().then(user => {
+      if (user) setAuth(user);
+    });
+  }, []);
   
   
   const theme = useMemo(() => {

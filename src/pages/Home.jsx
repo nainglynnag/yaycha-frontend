@@ -6,12 +6,13 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { Alert, Box } from "@mui/material";
 import Item from "../components/Item";
+import { postPost } from "../libs/fetcher";
 
 
 const api = import.meta.env.VITE_API;
 
 export default function Home() {
-  const { showForm, setGlobalMsg } = useApp();
+  const { showForm, setGlobalMsg, auth } = useApp();
 
   // const [data, setData] = useState([
   //   { id: 3, content: 'Yay, interesting.', name: 'Chris' },
@@ -82,15 +83,26 @@ export default function Home() {
       queryClient.setQueryData(["posts"], old => old.filter(item => item.id !== id));
       
       setGlobalMsg("A post has been deleted successfully");
-    }
+    },
   });
 
-  const add = (content, name) => {
-    // const id = data[data.length -1].id + 1;
-    const id = data[0].id + 1;
-    // setData([...data, { id, content, name }]);
-    setGlobalMsg("An item has been added");
-  };
+  // const add = (content, name) => {
+  //   // const id = data[data.length -1].id + 1;
+  //   const id = data[0].id + 1;
+  //   setData([...data, { id, content, name }]);
+  //   setGlobalMsg("An item has been added");
+  // };
+  
+  const add = useMutation({
+    mutationFn: async content=>postPost(content),
+    onSuccess: async post => {
+      await queryClient.cancelQueries({queryKey: ["posts"]});
+      
+      await queryClient.setQueryData(["posts"], old => [post, ...old]);
+      
+      setGlobalMsg("A post has been added successfully");
+    }
+  })
   
   if(isError){
     return (
@@ -110,7 +122,7 @@ export default function Home() {
 
   return (
     <Box>
-      {showForm && <Form add={add} />}
+      {showForm && auth && <Form add={add} />}
 
       {data.map((item) => (
         <Item key={item.id} item={item} remove={remove.mutate} />

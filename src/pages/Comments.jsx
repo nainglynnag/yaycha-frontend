@@ -1,9 +1,11 @@
 import { Alert, Box, Button, TextField } from '@mui/material';
-import React from 'react';
+
 import Item from '../components/Item';
 import { useNavigate, useParams } from 'react-router-dom';
 import { queryClient, useApp } from '../ThemedApp';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { postComment } from '../libs/fetcher';
+import { useRef } from 'react';
 
 const api = import.meta.env.VITE_API;
 
@@ -11,7 +13,9 @@ export default function Comments() {
   const { id } = useParams();
   const navigate = useNavigate();
   
-  const { setGlobalMsg } = useApp();
+  const { setGlobalMsg, auth } = useApp();
+  
+  const contentInput = useRef();
   
   const { isLoading, isError, error, data } = useQuery({
     queryKey: ["comments"],
@@ -33,13 +37,13 @@ export default function Comments() {
   });
   
   const removeComment = useMutation({
-    mutationFn: async id=>{
-      await fetch (`${api}/content/comments/${id}`, {
+    mutationFn: async id => {
+      await fetch(`${api}/content/comments/${id}`, {
         method: 'DELETE'
       });
     },
-    onMutate: async id=>{
-      await queryClient.cancelQueries({queryKey: ["comments"]});
+    onMutate: async id => {
+      await queryClient.cancelQueries({ queryKey: ["comments"] });
       queryClient.setQueryData(["comments"], old => {
         old.comments = old.comments.filter(comment => comment.id !== id);
         
@@ -48,7 +52,23 @@ export default function Comments() {
       
       setGlobalMsg("A comment has been deleted");
     }
-  })
+  });
+  
+  const addComment = useMutation({
+    mutationFn: content => postComment(content, id),
+    onSuccess: async comment => {
+      await queryClient.cancelQueries({ queryKey: ["comments"] });
+      
+      await queryClient.setQueryData(["comments"], old => {
+        old.comments = [...old.comments, comment];
+        
+        return { ...old };
+      });
+      
+      setGlobalMsg("A comment has been added");
+    },
+  }
+  );
   
   if(isError){
     return (
@@ -78,18 +98,30 @@ export default function Comments() {
         );
       })}
       
-      <form >
-        <Box sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 1,
-          mt: 3,
-        }} >
+      {auth && (
+        <form onSubmit={e=>{
+          e.preventDefault();
           
-          <TextField multiline placeholder='Your Comment' />
-          <Button type='submit' variant='contained' >Reply</Button>
-        </Box>
-      </form>
+          const content = contentInput.current.value;
+          
+          if (!content) return false;
+          
+          addComment.mutate(content);
+          
+          e.currentTarget.reset();
+        }} >
+          <Box sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 1,
+            mt: 3,
+          }} >
+            
+            <TextField inputRef={contentInput} multiline placeholder='Your Comment' />
+            <Button type='submit' variant='contained' >Reply</Button>
+          </Box>
+        </form>
+      )}
       
     </Box>      
     
