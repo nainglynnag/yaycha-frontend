@@ -144,3 +144,95 @@ export async function deleteComment (id) {
   
   throw new Error("Error: Check Network Log");
 }
+
+export async function postPostLike (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/like/posts/${id}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function postCommentLike (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/like/posts/comments/${id}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function deletePostLike (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/unlike/posts/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function deleteCommentLike (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/unlike/posts/comments/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function fetchPostLikes (id) {
+  const res = await fetch(`${api}/content/likes/posts/${id}`);
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function fetchCommentLikes (id) {
+  const res = await fetch(`${api}/content/likes/comments/${id}`);
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
