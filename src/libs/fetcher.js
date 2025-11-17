@@ -166,7 +166,7 @@ export async function postPostLike (id) {
 export async function postCommentLike (id) {
   const token = getToken();
   
-  const res = await fetch(`${api}/content/like/posts/comments/${id}`, {
+  const res = await fetch(`${api}/content/like/comments/${id}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -202,7 +202,7 @@ export async function deletePostLike (id) {
 export async function deleteCommentLike (id) {
   const token = getToken();
   
-  const res = await fetch(`${api}/content/unlike/posts/comments/${id}`, {
+  const res = await fetch(`${api}/content/unlike/comments/${id}`, {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",

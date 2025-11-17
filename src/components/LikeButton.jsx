@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { queryClient, useApp } from "../ThemedApp";
 
 import { useMutation } from "@tanstack/react-query";
+
 import { deleteCommentLike, deletePostLike, postCommentLike, postPostLike } from "../libs/fetcher";
 
 export default function LikeButton ({item, comment}) {
@@ -25,6 +26,7 @@ export default function LikeButton ({item, comment}) {
     onSuccess: () => {
       queryClient.refetchQueries("posts");
       queryClient.refetchQueries("comments");
+      // console.log("like post :", item.id);
     }
   });
   
@@ -40,6 +42,7 @@ export default function LikeButton ({item, comment}) {
     onSuccess: () => {
       queryClient.refetchQueries("posts");
       queryClient.refetchQueries("comments");
+      // console.log("unlike post :", item.id);
     }
   });
   
@@ -52,10 +55,11 @@ export default function LikeButton ({item, comment}) {
 
   return (
     <ButtonGroup >
-      {isLiked ? (
+      {isLiked() ? (
         <IconButton size="small"
-          onClick={e => { comment ? unlikeComment.mutate(item.id): unlikePost.mutate(item.id); 
-            e.stopPropagation();
+          onClick={e => { comment ? unlikeComment.mutate(item.id): unlikePost.mutate(item.id);
+          // console.log("is Liked");
+          e.stopPropagation();
 }}
         >
           <LikedIcon fontSize="small" color="error" />
@@ -63,7 +67,8 @@ export default function LikeButton ({item, comment}) {
       ) : (
         <IconButton size="small"
           onClick={e => { comment ? likeComment.mutate(item.id): likePost.mutate(item.id); 
-            e.stopPropagation();
+          // console.log("unLiked");
+          e.stopPropagation();
 }}
         >
           <LikeIcon fontSize="small" color="error" />
