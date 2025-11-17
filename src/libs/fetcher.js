@@ -272,3 +272,13 @@ export async function deleteFollow (id) {
   
   throw new Error("Error: Check Network Log");
 }
+
+export async function fetchSearch (q) {
+	const res = await fetch(`${api}/search?q=${q}`);
+	
+	if(res.ok){
+		return res.json();
+	}
+	
+	throw new Error("Error: Check Network Log");
+}

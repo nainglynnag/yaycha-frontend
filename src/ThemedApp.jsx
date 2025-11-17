@@ -17,6 +17,7 @@ import Profile from './pages/Profile';
 import Likes from './pages/Likes';
 
 import { fetchVerify } from './libs/fetcher';
+import Search from './pages/Search';
 
 // const theme = createTheme({
 //   palette: {
@@ -58,6 +59,10 @@ const router = createBrowserRouter([
       {
         path: "/likes/:id/:type",
         element: <Likes />
+      },
+      {
+        path: "/search",
+        element: <Search />
       },
     ]
   }
