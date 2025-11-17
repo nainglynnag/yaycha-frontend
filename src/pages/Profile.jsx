@@ -10,7 +10,7 @@ export default function Profile() {
   const {id} = useParams();
   
   const { isLoading, isError, error, data } = useQuery({
-    queryKey: [`users/${id}`],
+    queryKey: ["users", id],
     queryFn: async () => fetchUser(id)
   });
   
