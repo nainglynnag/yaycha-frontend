@@ -236,3 +236,39 @@ export async function fetchCommentLikes (id) {
   
   throw new Error("Error: Check Network Log");
 }
+
+export async function postFollow (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/follow/${id}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}
+
+export async function deleteFollow (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/unfollow/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    }
+  });
+  
+  if(res.ok){
+    return res.json();
+  }
+  
+  throw new Error("Error: Check Network Log");
+}

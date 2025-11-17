@@ -1,10 +1,11 @@
-import { Alert, Avatar, Box, Typography } from '@mui/material';
+import { Alert, Avatar, Box, ListItemSecondaryAction, Typography } from '@mui/material';
 import React from 'react';
 import Item from '../components/Item';
 import { pink } from '@mui/material/colors';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchUser } from '../libs/fetcher';
+import FollowButton from '../components/FollowButton';
 
 export default function Profile() {
   const {id} = useParams();
@@ -48,10 +49,14 @@ export default function Profile() {
         
         <Box sx={{ textAlign: "center" }}>
           <Typography>{data.name}</Typography>
-          <Typography sx={{fontSize: "0.8em", color: "text.fade"}}>{data.bio}</Typography>
+          
+          <Typography sx={{fontSize: "0.8em", color: "text.fade", mb: 1}}>{data.bio}</Typography>
+          
+          <FollowButton user={data} />
           
         </Box>
         
+
       </Box>
       
       {/* <Item key={1} remove={() => {}} item={{

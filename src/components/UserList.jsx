@@ -1,6 +1,7 @@
-import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Typography } from '@mui/material';
+import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemButton, ListItemSecondaryAction, ListItemText, Typography } from '@mui/material';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import FollowButton from './FollowButton';
 
 export default function UserList({title, data}) {
   const navigate = useNavigate();
@@ -21,6 +22,10 @@ export default function UserList({title, data}) {
                 </ListItemAvatar>
                 
                 <ListItemText primary={item.user.name} secondary={item.user.bio} />
+                
+                <ListItemSecondaryAction>
+                  <FollowButton user={item.user} />
+                </ListItemSecondaryAction>
                 
               </ListItemButton>
             </ListItem>
