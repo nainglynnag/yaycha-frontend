@@ -19,6 +19,7 @@ import Likes from './pages/Likes';
 import { fetchVerify } from './libs/fetcher';
 import Search from './pages/Search';
 import Notis from './pages/Notis';
+import AppSocket from './AppSocket';
 
 // const theme = createTheme({
 //   palette: {
@@ -111,6 +112,7 @@ export default function ThemedApp() {
         
         <QueryClientProvider client={queryClient}>
           <RouterProvider router={router} />
+          <AppSocket />
         </QueryClientProvider>
         
         <CssBaseline />
