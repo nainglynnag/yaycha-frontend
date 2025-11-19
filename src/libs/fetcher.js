@@ -308,3 +308,53 @@ export async function fetchFollowingPosts() {
 
   throw new Error("Error: Check Network Log");
 }
+
+export async function fetchNotis () {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/notis`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  
+  if (res.ok) {
+    return res.json();
+  }
+
+  throw new Error("Error: Check Network Log");
+}
+
+export async function putAllNotisRead () {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/notis/read`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  
+  if (res.ok) {
+    return res.json();
+  }
+
+  throw new Error("Error: Check Network Log");
+}
+
+export async function putNotisRead (id) {
+  const token = getToken();
+  
+  const res = await fetch(`${api}/content/notis/read/${id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  
+  if (res.ok) {
+    return res.json();
+  }
+
+  throw new Error("Error: Check Network Log");
+}
